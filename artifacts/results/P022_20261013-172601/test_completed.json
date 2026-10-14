@@ -1,0 +1,9 @@
+{
+  "completed_utc": "2026-10-13T23:26:13.283480+00:00",
+  "receipt_path": "artifacts/results/P020_20261013-172533/test_access_receipt.json",
+  "design_sha256": "d56a969aebcd4eb5bb0e24258327ec02223ad7b34b94d48caf4ca5eec15aff50",
+  "n_test": 120,
+  "n_models": 8,
+  "selection_after_test": false,
+  "results_sha256": "be7d5c72f8f05bde75c7f32b848ff5fff74f44587a479223c1fda8a0fd5dd66f"
+}

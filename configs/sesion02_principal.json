@@ -1,0 +1,59 @@
+{
+  "seed": 20261013,
+  "protocol": {
+    "split_path": "artifacts/results/splits/P012_20261013-171704_principal/split.json",
+    "required_status": "activo_provisional_autonomia",
+    "final_test": "reservado_hasta_congelar_comparacion_baseline_resnet",
+    "split_sha256": "bc7c95bcc3b9e11e0b076621d86950a07d1203ac3347bc479cd57fab8044e160",
+    "cohort": "principal"
+  },
+  "baseline": {
+    "svm_C": [
+      1.0,
+      10.0
+    ],
+    "svm_kernel": "rbf",
+    "svm_gamma": "scale",
+    "rf_n_estimators": 200,
+    "rf_max_depth": [
+      null,
+      20
+    ],
+    "selection_metric": "f1_macro",
+    "n_jobs": 1
+  },
+  "image": {
+    "width": 224,
+    "height": 224,
+    "margin": 8,
+    "line_width": 1,
+    "background_rgb": [
+      255,
+      255,
+      255
+    ],
+    "curve_rgb": [
+      0,
+      0,
+      0
+    ],
+    "x_nm": [
+      1450.0,
+      1650.0
+    ],
+    "y_policy": "0_a_maximo_solo_train_del_fold",
+    "scale": "linear",
+    "labels_or_text": false
+  },
+  "resnet": {
+    "weights": "IMAGENET1K_V2",
+    "expected_embedding_dimension": 2048,
+    "device": "cpu",
+    "batch_size": 16,
+    "download": false,
+    "frozen": true,
+    "checkpoint_path": "artifacts/models/pretrained/resnet50-11ad3fa6.pth",
+    "cache_dir": "data/features/resnet_cache",
+    "num_threads": 2
+  }
+}

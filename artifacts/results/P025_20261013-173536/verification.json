@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "n_raw_verified": 600,
+  "n_metric_groups_independently_verified": 88,
+  "n_cv_groups": 80,
+  "n_test_models": 8,
+  "n_test_prediction_rows": 960,
+  "n_feature_npz_verified": 22,
+  "snapshot_files_verified": 1266,
+  "artifact_files_hashed": 4174,
+  "lock_matches": true,
+  "pip_check": "No broken requirements found.",
+  "report_sha256": "f85dbadd823d81e34c971efa403ab3989112f16e228c8f7eab594c031be25eb6",
+  "test_predictions_recomputed": false,
+  "no_test_tuning": true
+}

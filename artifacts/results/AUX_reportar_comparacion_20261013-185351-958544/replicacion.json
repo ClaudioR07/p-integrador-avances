@@ -1,0 +1,60 @@
+{
+  "success": true,
+  "comparisons": {
+    "principal_directo": {
+      "selected_match": true,
+      "split_match": true,
+      "cv_metrics_match": true,
+      "cv_predictions_match": true
+    },
+    "principal_resnet": {
+      "selected_match": true,
+      "split_match": true,
+      "cv_metrics_match": true,
+      "cv_predictions_match": true
+    },
+    "sensibilidad_directo": {
+      "selected_match": true,
+      "split_match": true,
+      "cv_metrics_match": true,
+      "cv_predictions_match": true
+    },
+    "sensibilidad_resnet": {
+      "selected_match": true,
+      "split_match": true,
+      "cv_metrics_match": true,
+      "cv_predictions_match": true
+    }
+  },
+  "test_metrics_match": true,
+  "test_predictions_match": true,
+  "n_cv_predictions_compared": 3584,
+  "n_test_predictions_compared": 960,
+  "metric_absolute_tolerance": 1e-12,
+  "source_sha256": {
+    "artifacts/results/P020_20261013-172533/design.json": "d56a969aebcd4eb5bb0e24258327ec02223ad7b34b94d48caf4ca5eec15aff50",
+    "artifacts/results/P020_20261013-172533/test_access_receipt.json": "abadf213a4c88279fa1d5cc4645e27a3165659462c0001d00b1d45d650f3b64f",
+    "artifacts/results/EXP002_20261013-184903-996989/cv_metrics.json": "f7894f7254f6265871ce2a2dd912e27f7db2eb9fc12de919c62f5ada7085f062",
+    "artifacts/results/P013_20261013-171741/cv_metrics.json": "f7894f7254f6265871ce2a2dd912e27f7db2eb9fc12de919c62f5ada7085f062",
+    "artifacts/results/EXP002_20261013-184903-996989/cv_predictions.csv": "f57b0b300b765534125060c052b76e01f605665f3d23ff45dbd0943b698f49f2",
+    "artifacts/results/P013_20261013-171741/cv_predictions.csv": "f57b0b300b765534125060c052b76e01f605665f3d23ff45dbd0943b698f49f2",
+    "artifacts/results/EXP003_20261013-184922-767106/cv_metrics.json": "39bc95a03b33671b8f45951718f2b80de8769a698416f666540770eb025932be",
+    "artifacts/results/P018_20261013-172257/cv_metrics.json": "39bc95a03b33671b8f45951718f2b80de8769a698416f666540770eb025932be",
+    "artifacts/results/EXP003_20261013-184922-767106/cv_predictions.csv": "5efcb1dbca9551678d3983d745c2fe4e209e9a04c60ef9001d91d58cfb8202a4",
+    "artifacts/results/P018_20261013-172257/cv_predictions.csv": "5efcb1dbca9551678d3983d745c2fe4e209e9a04c60ef9001d91d58cfb8202a4",
+    "artifacts/results/EXP002_20261013-184913-627305/cv_metrics.json": "2d744467f59b42ca62aeaeacc2674ac522757a047dafd5f44e148888891fa91d",
+    "artifacts/results/P014_20261013-171804/cv_metrics.json": "2d744467f59b42ca62aeaeacc2674ac522757a047dafd5f44e148888891fa91d",
+    "artifacts/results/EXP002_20261013-184913-627305/cv_predictions.csv": "2ddcbcc7e90f3afc6483d6caeefd7c7998a85721ce13678d441a6b826f2dfcb2",
+    "artifacts/results/P014_20261013-171804/cv_predictions.csv": "2ddcbcc7e90f3afc6483d6caeefd7c7998a85721ce13678d441a6b826f2dfcb2",
+    "artifacts/results/EXP003_20261013-184952-393180/cv_metrics.json": "14f2479b362a4a42753aba56538a984bc8c73a167b14cd3fd637e6b6a86e74f6",
+    "artifacts/results/P019_20261013-172442/cv_metrics.json": "14f2479b362a4a42753aba56538a984bc8c73a167b14cd3fd637e6b6a86e74f6",
+    "artifacts/results/EXP003_20261013-184952-393180/cv_predictions.csv": "4376386db501a04968c7d3e6edf780950f2823a8b7142b389ccd1950c84ce777",
+    "artifacts/results/P019_20261013-172442/cv_predictions.csv": "4376386db501a04968c7d3e6edf780950f2823a8b7142b389ccd1950c84ce777",
+    "artifacts/results/P022_20261013-172601/test_completed.json": "e57fcf267d71bb58b272a22c5f1a34eb170dcc302ec24f5bc0f9f8b835362ab6",
+    "artifacts/results/P022_20261013-172601/test_metrics.json": "be7d5c72f8f05bde75c7f32b848ff5fff74f44587a479223c1fda8a0fd5dd66f",
+    "artifacts/results/AUX_evaluar_test_final_20261013-185021-617387/test_metrics.json": "7ed9ffe53e65958778ee63aaf1d9c8e5faf578c49027adf28fe56e0c76755aea",
+    "artifacts/results/AUX_evaluar_test_final_20261013-185021-617387/test_predictions.csv": "a9a09e601cae619e681561bd3e273543697b8a3467bf38e1c0937df981e8c42f",
+    "artifacts/results/P022_20261013-172601/test_predictions.csv": "a9a09e601cae619e681561bd3e273543697b8a3467bf38e1c0937df981e8c42f"
+  },
+  "scope": "Repetición local del protocolo conocido; no nuevo test independiente"
+}

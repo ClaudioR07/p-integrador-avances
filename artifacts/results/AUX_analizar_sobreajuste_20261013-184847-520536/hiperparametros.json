@@ -1,0 +1,615 @@
+{
+  "class_order": [
+    "0",
+    "0.3",
+    "0.5",
+    "1",
+    "1.5",
+    "2"
+  ],
+  "parameters": {
+    "principal": {
+      "directo": {
+        "config": {
+          "seed": 20261013,
+          "protocol": {
+            "split_path": "artifacts/results/splits/P012_20261013-171704_principal/split.json",
+            "required_status": "activo_provisional_autonomia",
+            "final_test": "reservado_hasta_congelar_comparacion_baseline_resnet",
+            "split_sha256": "bc7c95bcc3b9e11e0b076621d86950a07d1203ac3347bc479cd57fab8044e160",
+            "cohort": "principal"
+          },
+          "baseline": {
+            "svm_C": [
+              1.0,
+              10.0
+            ],
+            "svm_kernel": "rbf",
+            "svm_gamma": "scale",
+            "rf_n_estimators": 200,
+            "rf_max_depth": [
+              null,
+              20
+            ],
+            "selection_metric": "f1_macro",
+            "n_jobs": 1
+          },
+          "image": {
+            "width": 224,
+            "height": 224,
+            "margin": 8,
+            "line_width": 1,
+            "background_rgb": [
+              255,
+              255,
+              255
+            ],
+            "curve_rgb": [
+              0,
+              0,
+              0
+            ],
+            "x_nm": [
+              1450.0,
+              1650.0
+            ],
+            "y_policy": "0_a_maximo_solo_train_del_fold",
+            "scale": "linear",
+            "labels_or_text": false
+          },
+          "resnet": {
+            "weights": "IMAGENET1K_V2",
+            "expected_embedding_dimension": 2048,
+            "device": "cpu",
+            "batch_size": 16,
+            "download": false,
+            "frozen": true,
+            "checkpoint_path": "artifacts/models/pretrained/resnet50-11ad3fa6.pth",
+            "cache_dir": "data/features/resnet_cache",
+            "num_threads": 2
+          }
+        },
+        "models": {
+          "svm": {
+            "candidate": "svm_C10",
+            "model_path": "artifacts/models/P013_20261013-171741/svm_C10.joblib",
+            "model_sha256": "a5e037230e1fd21ff97fc8f5700802b8cbe455e3969ca7d6e748044fd42ce4c9",
+            "classifier_parameters": {
+              "C": 10.0,
+              "break_ties": false,
+              "cache_size": 200,
+              "class_weight": null,
+              "coef0": 0.0,
+              "decision_function_shape": "ovr",
+              "degree": 3,
+              "gamma": "scale",
+              "kernel": "rbf",
+              "max_iter": -1,
+              "probability": "deprecated",
+              "random_state": 20261013,
+              "shrinking": true,
+              "tol": 0.001,
+              "verbose": false
+            },
+            "n_features_in": 2001,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "scaler_parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            },
+            "gamma_full_train": 0.0004997501249375312
+          },
+          "rf": {
+            "candidate": "rf_depthNone",
+            "model_path": "artifacts/models/P013_20261013-171741/rf_depthNone.joblib",
+            "model_sha256": "4e79ae68b3db6fb845cdbab1b5eedfef89fc02f84701b1edb9c1806115d48895",
+            "classifier_parameters": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 20261013,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 2001,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "split_sha256": "bc7c95bcc3b9e11e0b076621d86950a07d1203ac3347bc479cd57fab8044e160",
+        "manifest_sha256": "3bfe0d379c3d99f7327b1bde15d8496f251959f8ee153825e2fb06d61b71858a"
+      },
+      "resnet": {
+        "config": {
+          "seed": 20261013,
+          "protocol": {
+            "split_path": "artifacts/results/splits/P012_20261013-171704_principal/split.json",
+            "required_status": "activo_provisional_autonomia",
+            "final_test": "reservado_hasta_congelar_comparacion_baseline_resnet",
+            "split_sha256": "bc7c95bcc3b9e11e0b076621d86950a07d1203ac3347bc479cd57fab8044e160",
+            "cohort": "principal"
+          },
+          "baseline": {
+            "svm_C": [
+              1.0,
+              10.0
+            ],
+            "svm_kernel": "rbf",
+            "svm_gamma": "scale",
+            "rf_n_estimators": 200,
+            "rf_max_depth": [
+              null,
+              20
+            ],
+            "selection_metric": "f1_macro",
+            "n_jobs": 1
+          },
+          "image": {
+            "width": 224,
+            "height": 224,
+            "margin": 8,
+            "line_width": 1,
+            "background_rgb": [
+              255,
+              255,
+              255
+            ],
+            "curve_rgb": [
+              0,
+              0,
+              0
+            ],
+            "x_nm": [
+              1450.0,
+              1650.0
+            ],
+            "y_policy": "0_a_maximo_solo_train_del_fold",
+            "scale": "linear",
+            "labels_or_text": false
+          },
+          "resnet": {
+            "weights": "IMAGENET1K_V2",
+            "expected_embedding_dimension": 2048,
+            "device": "cpu",
+            "batch_size": 16,
+            "download": false,
+            "frozen": true,
+            "checkpoint_path": "artifacts/models/pretrained/resnet50-11ad3fa6.pth",
+            "cache_dir": "data/features/resnet_cache",
+            "num_threads": 2
+          }
+        },
+        "models": {
+          "svm": {
+            "candidate": "svm_C10",
+            "model_path": "artifacts/models/P018_20261013-172257/svm_C10.joblib",
+            "model_sha256": "ed0be67e219ce26918f7348f28d0a4e948eb93e77e928f5f6053d904d5185838",
+            "classifier_parameters": {
+              "C": 10.0,
+              "break_ties": false,
+              "cache_size": 200,
+              "class_weight": null,
+              "coef0": 0.0,
+              "decision_function_shape": "ovr",
+              "degree": 3,
+              "gamma": "scale",
+              "kernel": "rbf",
+              "max_iter": -1,
+              "probability": "deprecated",
+              "random_state": 20261013,
+              "shrinking": true,
+              "tol": 0.001,
+              "verbose": false
+            },
+            "n_features_in": 2048,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "scaler_parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            },
+            "gamma_full_train": 0.0005807200941552754
+          },
+          "rf": {
+            "candidate": "rf_depthNone",
+            "model_path": "artifacts/models/P018_20261013-172257/rf_depthNone.joblib",
+            "model_sha256": "afe7be7190c45cb458376164671b539a084a75b437e8c6f9b441e7010df1416a",
+            "classifier_parameters": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 20261013,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 2048,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "split_sha256": "bc7c95bcc3b9e11e0b076621d86950a07d1203ac3347bc479cd57fab8044e160",
+        "manifest_sha256": "3bfe0d379c3d99f7327b1bde15d8496f251959f8ee153825e2fb06d61b71858a",
+        "extractor": {
+          "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+          "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+          "cache_namespace": "d402b8d2bbd9f89df28f4cd7c883dd43167524ca9184cb799118d9410253cbc8",
+          "cuda_available": false,
+          "device": "cpu",
+          "torch_threads": 2,
+          "parameters_trainable": 0,
+          "eval_mode": true
+        },
+        "y_bounds_full_train": [
+          0.0,
+          0.0022645
+        ]
+      }
+    },
+    "sensibilidad": {
+      "directo": {
+        "config": {
+          "seed": 20261013,
+          "protocol": {
+            "split_path": "artifacts/results/splits/P012_20261013-171704_sensibilidad/split.json",
+            "required_status": "activo_provisional_autonomia",
+            "final_test": "reservado_hasta_congelar_comparacion_baseline_resnet",
+            "split_sha256": "7558df8fd1dfe2d8ad70d878e051432f628ac68c092f41a2ff3ac4e8e7104f39",
+            "cohort": "sensibilidad"
+          },
+          "baseline": {
+            "svm_C": [
+              1.0,
+              10.0
+            ],
+            "svm_kernel": "rbf",
+            "svm_gamma": "scale",
+            "rf_n_estimators": 200,
+            "rf_max_depth": [
+              null,
+              20
+            ],
+            "selection_metric": "f1_macro",
+            "n_jobs": 1
+          },
+          "image": {
+            "width": 224,
+            "height": 224,
+            "margin": 8,
+            "line_width": 1,
+            "background_rgb": [
+              255,
+              255,
+              255
+            ],
+            "curve_rgb": [
+              0,
+              0,
+              0
+            ],
+            "x_nm": [
+              1450.0,
+              1650.0
+            ],
+            "y_policy": "0_a_maximo_solo_train_del_fold",
+            "scale": "linear",
+            "labels_or_text": false
+          },
+          "resnet": {
+            "weights": "IMAGENET1K_V2",
+            "expected_embedding_dimension": 2048,
+            "device": "cpu",
+            "batch_size": 16,
+            "download": false,
+            "frozen": true,
+            "checkpoint_path": "artifacts/models/pretrained/resnet50-11ad3fa6.pth",
+            "cache_dir": "data/features/resnet_cache",
+            "num_threads": 2
+          }
+        },
+        "models": {
+          "svm": {
+            "candidate": "svm_C10",
+            "model_path": "artifacts/models/P014_20261013-171804/svm_C10.joblib",
+            "model_sha256": "c1da4b741beb9866c72a8b3879861b7964e1b58d8706675c2e39be20cd2f2443",
+            "classifier_parameters": {
+              "C": 10.0,
+              "break_ties": false,
+              "cache_size": 200,
+              "class_weight": null,
+              "coef0": 0.0,
+              "decision_function_shape": "ovr",
+              "degree": 3,
+              "gamma": "scale",
+              "kernel": "rbf",
+              "max_iter": -1,
+              "probability": "deprecated",
+              "random_state": 20261013,
+              "shrinking": true,
+              "tol": 0.001,
+              "verbose": false
+            },
+            "n_features_in": 2001,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "scaler_parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            },
+            "gamma_full_train": 0.0004997501249375312
+          },
+          "rf": {
+            "candidate": "rf_depthNone",
+            "model_path": "artifacts/models/P014_20261013-171804/rf_depthNone.joblib",
+            "model_sha256": "e61f1b587f6590ea86d471799a9887ec905f4f398f387d988dede62dfe2b482e",
+            "classifier_parameters": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 20261013,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 2001,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "split_sha256": "7558df8fd1dfe2d8ad70d878e051432f628ac68c092f41a2ff3ac4e8e7104f39",
+        "manifest_sha256": "020fb1045c828acb7d6dce4ec9a1d66eb70832e51f4fe20d9a334829d1b95969"
+      },
+      "resnet": {
+        "config": {
+          "seed": 20261013,
+          "protocol": {
+            "split_path": "artifacts/results/splits/P012_20261013-171704_sensibilidad/split.json",
+            "required_status": "activo_provisional_autonomia",
+            "final_test": "reservado_hasta_congelar_comparacion_baseline_resnet",
+            "split_sha256": "7558df8fd1dfe2d8ad70d878e051432f628ac68c092f41a2ff3ac4e8e7104f39",
+            "cohort": "sensibilidad"
+          },
+          "baseline": {
+            "svm_C": [
+              1.0,
+              10.0
+            ],
+            "svm_kernel": "rbf",
+            "svm_gamma": "scale",
+            "rf_n_estimators": 200,
+            "rf_max_depth": [
+              null,
+              20
+            ],
+            "selection_metric": "f1_macro",
+            "n_jobs": 1
+          },
+          "image": {
+            "width": 224,
+            "height": 224,
+            "margin": 8,
+            "line_width": 1,
+            "background_rgb": [
+              255,
+              255,
+              255
+            ],
+            "curve_rgb": [
+              0,
+              0,
+              0
+            ],
+            "x_nm": [
+              1450.0,
+              1650.0
+            ],
+            "y_policy": "0_a_maximo_solo_train_del_fold",
+            "scale": "linear",
+            "labels_or_text": false
+          },
+          "resnet": {
+            "weights": "IMAGENET1K_V2",
+            "expected_embedding_dimension": 2048,
+            "device": "cpu",
+            "batch_size": 16,
+            "download": false,
+            "frozen": true,
+            "checkpoint_path": "artifacts/models/pretrained/resnet50-11ad3fa6.pth",
+            "cache_dir": "data/features/resnet_cache",
+            "num_threads": 2
+          }
+        },
+        "models": {
+          "svm": {
+            "candidate": "svm_C10",
+            "model_path": "artifacts/models/P019_20261013-172442/svm_C10.joblib",
+            "model_sha256": "f0c13b1be0ba8d45e96e016b507e1e073844a58e324819f30f4c004ae6457405",
+            "classifier_parameters": {
+              "C": 10.0,
+              "break_ties": false,
+              "cache_size": 200,
+              "class_weight": null,
+              "coef0": 0.0,
+              "decision_function_shape": "ovr",
+              "degree": 3,
+              "gamma": "scale",
+              "kernel": "rbf",
+              "max_iter": -1,
+              "probability": "deprecated",
+              "random_state": 20261013,
+              "shrinking": true,
+              "tol": 0.001,
+              "verbose": false
+            },
+            "n_features_in": 2048,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "scaler_parameters": {
+              "copy": true,
+              "with_mean": true,
+              "with_std": true
+            },
+            "gamma_full_train": 0.0005820721761089947
+          },
+          "rf": {
+            "candidate": "rf_depthNone",
+            "model_path": "artifacts/models/P019_20261013-172442/rf_depthNone.joblib",
+            "model_sha256": "8336dda878d97d4a8345e947889268e57141d7096d56cdd54a255524319d39a3",
+            "classifier_parameters": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 20261013,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 2048,
+            "class_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "split_sha256": "7558df8fd1dfe2d8ad70d878e051432f628ac68c092f41a2ff3ac4e8e7104f39",
+        "manifest_sha256": "020fb1045c828acb7d6dce4ec9a1d66eb70832e51f4fe20d9a334829d1b95969",
+        "extractor": {
+          "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+          "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+          "cache_namespace": "d402b8d2bbd9f89df28f4cd7c883dd43167524ca9184cb799118d9410253cbc8",
+          "cuda_available": false,
+          "device": "cpu",
+          "torch_threads": 2,
+          "parameters_trainable": 0,
+          "eval_mode": true
+        },
+        "y_bounds_full_train": [
+          0.0,
+          0.0022645
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "artifacts/results/P025_20261013-173536/artifact_hashes.json": "41e5eba1a90540e2abb4b37a6a27e845adf8e8a83672736711c87a0667b07f97",
+    "artifacts/results/P020_20261013-172533/design.json": "d56a969aebcd4eb5bb0e24258327ec02223ad7b34b94d48caf4ca5eec15aff50",
+    "artifacts/results/P022_20261013-172601/test_metrics.json": "be7d5c72f8f05bde75c7f32b848ff5fff74f44587a479223c1fda8a0fd5dd66f",
+    "artifacts/results/P022_20261013-172601/execution.json": "d04c6bcfa76e44da67f8af7be219f09a30654ecb6ae67c8ecc4199ef9664ee8e",
+    "artifacts/results/P013_20261013-171741/selected.json": "bd0ad64d3420de8891e7833401ced4cb371475d5702bbf3137544a0ec4c477b5",
+    "artifacts/models/P013_20261013-171741/svm_C10.joblib": "a5e037230e1fd21ff97fc8f5700802b8cbe455e3969ca7d6e748044fd42ce4c9",
+    "artifacts/models/P013_20261013-171741/rf_depthNone.joblib": "4e79ae68b3db6fb845cdbab1b5eedfef89fc02f84701b1edb9c1806115d48895",
+    "artifacts/results/P018_20261013-172257/selected.json": "61de77155dd9ba3563d8283105ff9bed297ba0fda3c4d576b068fb14e521995d",
+    "artifacts/models/P018_20261013-172257/svm_C10.joblib": "ed0be67e219ce26918f7348f28d0a4e948eb93e77e928f5f6053d904d5185838",
+    "artifacts/models/P018_20261013-172257/rf_depthNone.joblib": "afe7be7190c45cb458376164671b539a084a75b437e8c6f9b441e7010df1416a",
+    "artifacts/results/P018_20261013-172257/extractor.json": "63fc43644de8bbe3f2334d0292eeb50f1d6baed15084d987fa12852f046a7a3f",
+    "artifacts/results/P014_20261013-171804/selected.json": "9dc271f19627d3dadc69324af738d09195efec5c35a8ae96d862f024ba740128",
+    "artifacts/models/P014_20261013-171804/svm_C10.joblib": "c1da4b741beb9866c72a8b3879861b7964e1b58d8706675c2e39be20cd2f2443",
+    "artifacts/models/P014_20261013-171804/rf_depthNone.joblib": "e61f1b587f6590ea86d471799a9887ec905f4f398f387d988dede62dfe2b482e",
+    "artifacts/results/P019_20261013-172442/selected.json": "5ac14519023747d934324695bde7e79d32f98e8657c869fcb4936c17c64f1c22",
+    "artifacts/models/P019_20261013-172442/svm_C10.joblib": "f0c13b1be0ba8d45e96e016b507e1e073844a58e324819f30f4c004ae6457405",
+    "artifacts/models/P019_20261013-172442/rf_depthNone.joblib": "8336dda878d97d4a8345e947889268e57141d7096d56cdd54a255524319d39a3",
+    "artifacts/results/P019_20261013-172442/extractor.json": "63fc43644de8bbe3f2334d0292eeb50f1d6baed15084d987fa12852f046a7a3f"
+  },
+  "models_refitted": false,
+  "predictions_recomputed": false,
+  "raw_signals_loaded": false
+}
