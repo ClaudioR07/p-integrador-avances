@@ -1,0 +1,268 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{microtype}
+\graphicspath{{images2/}{report/images2/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+
+\begin{document}
+\onecolumn
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+{\Large\textbf{Universidad de Guanajuato}}\\[0.35cm]
+{\large Proyecto Integrador}\\[1.8cm]
+{\large\textbf{Segundo reporte de avance}}\\[0.5cm]
+{\LARGE\textbf{Implementación de aprendizaje profundo y comparación experimental}}\\[1.2cm]
+{\large Clasificación de estados de flexión de una fibra óptica mediante espectros experimentales}\\[2.0cm]
+\begin{tabular}{>{\bfseries}r l}
+Estudiante: & Reyes Núñez Claudio César \\
+Asesor: & Dr. Miguel Torres Cisneros \\
+Materia: & Proyecto Integrador \\
+Periodo reportado: & Octubre de 2026 \\
+\end{tabular}
+
+\vfill
+\textbf{Revisión y visto bueno del asesor}\\[0.8cm]
+\rule{9cm}{0.4pt}\\
+Dr. Miguel Torres Cisneros\\[0.7cm]
+\textit{Espacio reservado para revisión y comentarios. Este reporte no implica aval previo.}
+\end{center}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{arabic}
+\twocolumn
+\begin{abstract}
+Este segundo reporte documenta la extensión de la línea base a la metodología de curvas renderizadas y ResNet-50 preentrenada como extractor congelado. Sus características de 2048 dimensiones se clasificaron con SVM y Random Forest, y se compararon con los mismos clasificadores sobre los 2001 puntos numéricos originales. En los cinco folds temporales agrupados, la mejor media fue Random Forest directo (F1 macro $0.8995\pm0.0888$); ResNet con SVM y con Random Forest alcanzó $0.3401\pm0.0890$ y $0.3886\pm0.0454$. En el test conocido de 120 observaciones, SVM directo obtuvo balanced accuracy de 95.83\% y F1 macro de 0.9580, seguido por Random Forest directo con 93.33\% y 0.9325. La prueba se realizó tras congelar el diseño y se repitió localmente para comprobar reproducibilidad; no representa una nueva adquisición independiente. La comparación favorece la representación numérica en esta colección, pero no demuestra aumento de sensibilidad física ni generalización entre montajes.
+\end{abstract}
+\begin{IEEEkeywords}
+ResNet-50, espectros, aprendizaje por transferencia, SVM, Random Forest, evaluación experimental.
+\end{IEEEkeywords}
+
+\section{Contexto y continuidad}
+El primer avance caracterizó 600 espectros experimentales, preservó las seis etiquetas (0, 0.3, 0.5, 1, 1.5 y 2) e implementó una línea base SVM/Random Forest sobre los valores originales. La validación agrupada mostró F1 macro promedio de 0.8388 para SVM y 0.8995 para Random Forest. Esta etapa amplía la comparación a la metodología 4.1: convertir cada curva en imagen, extraer características con una red residual preentrenada y utilizar esas características para clasificar \cite{he2016resnet,torchvisionresnetweights}.
+
+Las unidades físicas de las carpetas aún no se han conciliado con la mención oral de centímetros. Por tanto, se habla de etiquetas de condición y no se atribuye al clasificador una medición de desplazamiento en unidades verificadas. Las señales tampoco se denominan dB.
+
+\section{Representación de espectros con imágenes}
+Cada espectro CSV se dibujó como una imagen RGB de $224\times224$ píxeles: fondo blanco y curva negra, sin texto ni etiqueta de clase. El eje horizontal cubre 1450--1650 nm; la escala vertical comienza en cero y llega al máximo observado en el conjunto de entrenamiento correspondiente al fold. Esta regla evita que una transformación aprendida con la validación influya en la escala de la curva.
+
+ResNet-50 utilizó pesos preentrenados ImageNet IMAGENET1K\_V2 y permaneció congelada, en modo de evaluación. Se extrajo el vector de salida de promedio global de 2048 componentes. Las imágenes se redimensionaron y recortaron según la transformación asociada a los pesos, y se normalizaron con las medias y desviaciones RGB oficiales \cite{torchvisionresnetweights}. No se entrenó la red convolucional con las etiquetas del proyecto: los modelos entrenados fueron SVM y Random Forest sobre embeddings.
+
+\section{Protocolo de comparación}
+Los cuatro métodos utilizaron los mismos 480 IDs de entrenamiento, los mismos cinco folds cronológicos agrupados y la misma partición congelada de prueba de 120 IDs, balanceada con 20 registros por clase. En cada fold, los modelos clásicos se ajustaron solo con los grupos de entrenamiento de ese fold; el escalado de SVM se calculó allí. La selección de candidatos se hizo con F1 macro medio de CV y se congeló antes de evaluar el conjunto de prueba. Se eligieron SVM RBF con $C=10$ y Random Forest de 200 árboles sin límite de profundidad impuesto. La prueba ya se observó en esta comparación; no se usará para elegir ni ajustar modelos futuros.
+
+Se reportan balanced accuracy (promedio del recall de las seis clases), precision macro, recall macro y F1 macro. El F1 por clase es la media armónica de precision y recall; el macro promedia sin ponderar por clase. En la prueba, que contiene igual número por clase, accuracy y balanced accuracy coinciden. La desviación estándar de CV describe variación entre folds y no debe leerse como intervalo de confianza \cite{sokolova2009metrics}.
+
+\section{Resultados principales}
+La Tabla~\ref{tab:aggregate} resume CV y prueba. Random Forest directo obtuvo el mejor promedio de CV. En la prueba conocida, SVM directo tuvo el mayor resultado, seguido por Random Forest. La diferencia entre quién lidera en CV y quién lidera en prueba refuerza que no debe elegirse un nuevo modelo mirando ese test. Las características ResNet tuvieron resultados claramente menores con ambos clasificadores.
+
+\begin{table*}[t]
+\centering
+\caption{Métricas globales de la cohorte principal. CV: media $\pm$ desviación estándar en cinco folds; test: bloque conocido de 120 espectros.}
+\label{tab:aggregate}
+\begin{tabular}{llrrrr}
+\toprule
+Etapa & Modelo & Balanced accuracy & Precision macro & Recall macro & F1 macro \\
+\midrule
+CV & SVM directo & $0.8450\pm0.1400$ & $0.8599\pm0.1328$ & $0.8450\pm0.1400$ & $0.8388\pm0.1488$ \\
+CV & Random Forest directo & $0.9022\pm0.0841$ & $0.9149\pm0.0752$ & $0.9022\pm0.0841$ & $0.8995\pm0.0888$ \\
+CV & ResNet + SVM & $0.3736\pm0.0712$ & $0.4351\pm0.1103$ & $0.3736\pm0.0712$ & $0.3401\pm0.0890$ \\
+CV & ResNet + Random Forest & $0.4108\pm0.0389$ & $0.4827\pm0.0643$ & $0.4079\pm0.0389$ & $0.3886\pm0.0454$ \\
+\midrule
+Test & SVM directo & 0.9583 & 0.9631 & 0.9583 & 0.9580 \\
+Test & Random Forest directo & 0.9333 & 0.9350 & 0.9333 & 0.9325 \\
+Test & ResNet + SVM & 0.4167 & 0.5545 & 0.4167 & 0.4008 \\
+Test & ResNet + Random Forest & 0.5083 & 0.5566 & 0.5083 & 0.5049 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Comparación visual}
+La Fig.~\ref{fig:f1comparison} presenta las medias de CV y los valores del test. Las matrices de confusión de CV (Figuras~\ref{fig:cvdirect} y~\ref{fig:cvresnet}) y prueba (Figuras~\ref{fig:testdirect} y~\ref{fig:testresnet}) muestran que el menor rendimiento de ResNet se distribuye entre varias clases; no corresponde únicamente a una confusión entre 0.3 y 0.5.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{comparacion_f1.png}
+\caption{F1 macro por método en validación cruzada y test conocido. El panel izquierdo corresponde a la cohorte principal y el derecho a la sensibilidad sin los registros contradictorios. La desviación de CV corresponde a variación entre folds.}
+\label{fig:f1comparison}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_directo_svm_counts.png}\\[-2pt]
+\small (a) SVM directo
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_directo_rf_counts.png}\\[-2pt]
+\small (b) Random Forest directo
+\end{minipage}
+\caption{Matrices de confusión agrupadas de CV para los modelos directos. Filas: clase verdadera; columnas: clase predicha.}
+\label{fig:cvdirect}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_resnet_svm_counts.png}\\[-2pt]
+\small (a) ResNet + SVM
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_resnet_rf_counts.png}\\[-2pt]
+\small (b) ResNet + Random Forest
+\end{minipage}
+\caption{Matrices de confusión agrupadas de CV para clasificadores sobre características ResNet-50.}
+\label{fig:cvresnet}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{test_principal_directo_svm_counts.png}\\[-2pt]
+\small (a) SVM directo
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{test_principal_directo_rf_counts.png}\\[-2pt]
+\small (b) Random Forest directo
+\end{minipage}
+\caption{Matrices de confusión en el test conocido para los modelos directos.}
+\label{fig:testdirect}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{test_principal_resnet_svm_counts.png}\\[-2pt]
+\small (a) ResNet + SVM
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{test_principal_resnet_rf_counts.png}\\[-2pt]
+\small (b) ResNet + Random Forest
+\end{minipage}
+\caption{Matrices de confusión en el test conocido para clasificadores sobre características ResNet-50.}
+\label{fig:testresnet}
+\end{figure*}
+
+\subsection{Rendimiento por clase y confusiones críticas}
+La Tabla~\ref{tab:testf1} muestra F1 por clase en el test. Las matrices conservan conteos por clase y permiten consultar precision y recall en cada método; la Tabla~\ref{tab:critical} presenta esas dos métricas junto con F1 para las clases 0.3 y 0.5 en CV agrupada y test.
+
+\begin{table}[t]
+\centering
+\caption{F1 por clase en test conocido.}
+\label{tab:testf1}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Clase & SVM dir. & RF dir. & ResNet+SVM & ResNet+RF \\
+\midrule
+0 & 0.976 & 0.952 & 0.333 & 0.552 \\
+0.3 & 0.884 & 0.878 & 0.345 & 0.686 \\
+0.5 & 0.889 & 0.865 & 0.478 & 0.341 \\
+1 & 1.000 & 0.974 & 0.438 & 0.439 \\
+1.5 & 1.000 & 0.950 & 0.364 & 0.368 \\
+2 & 1.000 & 0.976 & 0.447 & 0.643 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Precision (P), recall (R) y F1 por clase crítica. Las columnas CV son métricas sobre las predicciones agrupadas de los folds; test es la evaluación registrada de 120 observaciones.}
+\label{tab:critical}
+\small
+\begin{tabular}{llrrr|rrr}
+\toprule
+Modelo & Clase & P CV & R CV & F1 CV & P test & R test & F1 test \\
+\midrule
+SVM directo & 0.3 & 0.778 & 0.553 & 0.646 & 0.826 & 0.950 & 0.884 \\
+SVM directo & 0.5 & 0.673 & 0.921 & 0.778 & 1.000 & 0.800 & 0.889 \\
+Random Forest directo & 0.3 & 0.844 & 0.711 & 0.771 & 0.857 & 0.900 & 0.878 \\
+Random Forest directo & 0.5 & 0.766 & 0.947 & 0.847 & 0.941 & 0.800 & 0.865 \\
+ResNet + SVM & 0.3 & 0.316 & 0.158 & 0.211 & 0.556 & 0.250 & 0.345 \\
+ResNet + SVM & 0.5 & 0.227 & 0.263 & 0.244 & 0.423 & 0.550 & 0.478 \\
+ResNet + Random Forest & 0.3 & 0.375 & 0.237 & 0.290 & 0.800 & 0.600 & 0.686 \\
+ResNet + Random Forest & 0.5 & 0.235 & 0.316 & 0.270 & 0.333 & 0.350 & 0.341 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+En CV, SVM directo confundió 17 casos verdaderos 0.3 como 0.5 y uno de 0.5 como 0.3; Random Forest, 11 y uno, respectivamente. En el test conocido ocurrió el patrón opuesto en los modelos directos: SVM confundió cuatro casos 0.5 hacia 0.3 y ninguno en sentido inverso; Random Forest confundió tres 0.5 hacia 0.3 y uno 0.3 hacia 0.5. Estos recuentos distintos entre CV y test muestran que la separación entre las dos condiciones no es estable en todos los periodos.
+
+\section{Sensibilidad a etiquetas contradictorias}
+La evaluación principal conserva las 600 observaciones y las etiquetas originales. Como análisis de sensibilidad predefinido antes de evaluar el test, se excluyeron temporalmente de entrenamiento los 16 registros pertenecientes a los siete grupos de señales idénticas con etiquetas distintas; no se modificaron los CSV ni se reasignaron clases. La cohorte resultante contiene 464 registros de entrenamiento y mantiene el mismo test de 120.
+
+\begin{table}[t]
+\centering
+\caption{Análisis de sensibilidad: desempeño por CV y balanced accuracy/F1 del mismo test conocido.}
+\label{tab:sensitivity}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Modelo & F1 CV $\pm$ DE & BAcc test & F1 test \\
+\midrule
+SVM directo & $0.8659\pm0.1693$ & 0.9583 & 0.9580 \\
+Random Forest directo & $0.9261\pm0.1101$ & 0.9417 & 0.9409 \\
+ResNet + SVM & $0.3626\pm0.1091$ & 0.4333 & 0.4185 \\
+ResNet + Random Forest & $0.3591\pm0.0863$ & 0.4667 & 0.4565 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La sensibilidad no sustituye el análisis principal ni permite concluir que las etiquetas deban cambiarse. El resultado del test es el mismo bloque ya observado y no debe usarse para decidir si la sensibilidad es el escenario preferible.
+
+\section{Brecha entre entrenamiento, CV y test}
+Un diagnóstico posterior calculó predicciones sobre los 480 registros con los modelos finales guardados. La Tabla~\ref{tab:gap} contrasta esos valores con CV y test. El puntaje de entrenamiento se mide sobre observaciones usadas para ajustar el modelo y por ello es una referencia optimista. Además, los modelos de cada fold se entrenaron con diferentes subconjuntos; esta tabla no es una comparación pareada por fold.
+
+\begin{table}[t]
+\centering
+\caption{F1 macro registrado en entrenamiento, CV y test.}
+\label{tab:gap}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Modelo & Entrenamiento & CV media & Test \\
+\midrule
+SVM directo & 0.9814 & 0.8388 & 0.9580 \\
+Random Forest directo & 0.9814 & 0.8995 & 0.9325 \\
+ResNet + SVM & 0.9814 & 0.3401 & 0.4008 \\
+ResNet + Random Forest & 0.9812 & 0.3886 & 0.5049 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La brecha de ResNet entre entrenamiento y CV es compatible con sobreajuste, aunque también pueden influir los cambios temporales o el desajuste entre el dominio de imágenes naturales y las curvas ópticas. Los resultados disponibles no aíslan cuál explicación domina. Para SVM y Random Forest directos, CV fue menos favorable que test, pero la alta puntuación de un único bloque temporal no demuestra robustez entre nuevas adquisiciones.
+
+\section{Por qué los modelos directos rindieron mejor}
+La comparación observada favorece claramente los vectores originales. Una explicación plausible es que estos conservan los 2001 valores de respuesta con precisión numérica y una coordenada de longitud de onda común. Al renderizarlos, una curva se comprime a una línea de un píxel en una imagen de 224 por 224: se pierde resolución numérica y parte de la información de amplitud y forma. Además, ResNet-50 fue preentrenada para imágenes naturales, no para espectros representados como curvas; al congelar sus pesos, no se adaptan las características a las firmas espectrales de este problema.
+
+Estas razones son hipótesis metodológicas coherentes con la representación y el bajo rendimiento medido; no se hicieron ablaciones que atribuyan causalmente cuánto aporta cada factor. Tampoco se infiere que los vectores directos mejoren la sensibilidad física del instrumento: las métricas solo describen la predicción de las etiquetas disponibles.
+
+\section{Reproducibilidad local}
+Se repitió la ejecución de los ocho clasificadores de los dos escenarios con las configuraciones, semilla, particiones y folds congelados. Coincidieron 3584 predicciones de validación cruzada y 960 predicciones del test conocido; las métricas coincidieron con tolerancia absoluta de $10^{-12}$. En una verificación posterior desde la entrega reproducible se regeneraron además 1920 predicciones de entrenamiento y se extrajeron características desde una caché inicialmente vacía. Esto demuestra repetibilidad en el entorno local de referencia, no equivalencia en otro equipo ni independencia experimental del test.
+
+La configuración seleccionada fue SVM RBF con $C=10$, \texttt{gamma=scale} y estandarización dentro de cada fold; Random Forest usó 200 árboles, criterio Gini, \texttt{max\_features=sqrt}, \texttt{min\_samples\_leaf=1} y profundidad sin límite impuesto. La semilla fue 20261013. La extracción empleó ResNet-50 IMAGENET1K\_V2 congelada, lotes de 16 en CPU y vectores de 2048 componentes. Los registros estructurados conservan la parametrización completa y las predicciones.
+
+\section{Limitaciones y trabajo pendiente}
+La adquisición actual puede contener dependencia temporal; los 67 grupos se infirieron por índice, timestamp y similitud o identidad de señales. No se ha confirmado que representen montajes o sesiones independientes. Un minuto separa el final del entrenamiento del inicio del test, de modo que la prueba refleja un bloque posterior de la misma colección y no una validación externa. Las etiquetas contradictorias siguen presentes en el análisis principal y acotan la interpretación. Las unidades físicas y la definición de la señal permanecen pendientes.
+
+Las siguientes actividades serán: (1) medir la brecha de entrenamiento y validación del mismo modelo por fold y construir curvas de aprendizaje por grupos; (2) explorar regularización, selección de variables y reducción de dimensionalidad exclusivamente mediante CV interna; (3) estudiar regiones espectrales y preprocesamientos para las clases 0.3 y 0.5, preservando como control la amplitud original; (4) evaluar una CNN 1D compacta sobre los vectores, con parada temprana dentro del entrenamiento y sin seleccionar con el test conocido; y (5) planear nuevas adquisiciones intercaladas con identificadores de sesión, montaje y ciclo para reservar una evaluación externa verdaderamente independiente. La CNN 1D es una alternativa razonable para aprender patrones locales directamente desde series temporales \cite{wang2017timeseriescnn}, pero aún no se ha implementado ni evaluado.
+
+\section{Conclusiones}
+La implementación de ResNet-50 como extractor congelado completó la comparación prevista entre señales numéricas directas y curvas representadas como imágenes. En la colección disponible, SVM y Random Forest sobre los 2001 puntos originales superaron a ambos clasificadores sobre las características visuales en validación cruzada y en el test conocido. Random Forest fue el más estable de los modelos de la comparación en CV por promedio y dispersión; SVM directo alcanzó el mayor F1 en el test ya evaluado. La clase 0.3 mantiene recall bajo en CV para SVM y las confusiones con 0.5 cambian de dirección entre CV y prueba.
+
+Estos hallazgos respaldan priorizar una representación directa y estudiar su estabilidad, pero no permiten declarar independencia entre adquisiciones, ausencia de sobreajuste ni mejora física de sensibilidad. Toda selección nueva deberá basarse en validación interna de los 480 registros de entrenamiento; las 120 muestras del test conocido permanecerán fuera de la toma de decisiones. Nuevas sesiones de medición serán necesarias para estimar generalización fuera de la adquisición actual.
+
+\bibliographystyle{IEEEtran}
+\IfFileExists{referencias.bib}{\bibliography{referencias}}{\bibliography{report/referencias}}
+\end{document}

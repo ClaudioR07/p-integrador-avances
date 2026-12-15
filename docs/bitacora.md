@@ -46,4 +46,16 @@
 
 **Observaciones.** Los datos originales quedan fuera del repositorio de entrega. Se verificó también la ejecución completa sin el archivo de instrucciones del agente, que se excluye de la publicación por indicación del estudiante. La comprobación se realizó en el mismo entorno local y no equivale a validar otra instalación o adquisición. El test conocido no se utilizó para ajustar el diseño.
 
-**Conclusión y siguiente paso.** La entrega mínima reproduce los resultados y conserva su evidencia. Se prepara como repositorio privado y ZIP, con instrucciones para colocar los originales. Corresponde entregar al asesor y comprobar posteriormente su ejecución en otro equipo.
+**Conclusión y siguiente paso.** La entrega mínima reproduce los resultados y conserva su evidencia. Se publicó con autorización del estudiante como repositorio privado y ZIP, con instrucciones para colocar los originales. El clon remoto conserva los hashes comprobados. Corresponde dar acceso al asesor y comprobar posteriormente su ejecución en otro equipo.
+
+## Noviembre de 2026 — Inferencia de un espectro CSV nuevo
+
+**Objetivo.** Preparar una demostración funcional que clasifique una medición espectral externa con el Random Forest seleccionado por validación cruzada.
+
+**Metodología.** Se reutilizó el parser del proyecto y se habilitó una ruta explícita de lectura externa para inferencia, sin alterar el comportamiento restringido del entrenamiento. El programa valida 2001 pares, longitud de onda de 1450 a 1650 nm con paso de 0.1 nm, orden creciente y valores finitos. Después carga el Random Forest congelado y aplica directamente el vector de señal; no entrena, escala ni cambia el artefacto.
+
+**Resultados.** Se añadieron pruebas para una lectura externa válida, dimensiones incorrectas, eje inválido, valores no finitos, compatibilidad del modelo y ejecución desde terminal. Todas las pruebas de loader e inferencia pasaron. La salida comunica la clase predicha y las probabilidades estimadas por Random Forest para las seis etiquetas.
+
+**Observaciones.** Las probabilidades no están calibradas y una predicción computacional no verifica unidades físicas ni mejora de sensibilidad. El programa no usa el conjunto de prueba para decidir ni modificar el modelo.
+
+**Conclusión y siguiente paso.** La inferencia independiente queda disponible para una demostración con un CSV autorizado. La siguiente actividad es preparar el guion de video y comprobar la instalación en un entorno nuevo.

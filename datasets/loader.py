@@ -1,4 +1,4 @@
-"""Lectura estricta de las seis carpetas autorizadas, sin recorrer otras."""
+"""Lectura y validación de espectros CSV del analizador óptico."""
 from dataclasses import dataclass
 from pathlib import Path
 import csv
@@ -31,9 +31,16 @@ def allowed_files(root=Path("data/raw/IA")):
             yield label, path
 
 
-def read_spectrum(path):
+def read_spectrum(path, *, allow_external=False):
+    """Lee un espectro sin modificarlo.
+
+    El comportamiento predeterminado conserva la restricción del pipeline de
+    entrenamiento: solo acepta archivos dentro de las seis carpetas autorizadas.
+    ``allow_external=True`` se reserva para inferencia sobre un CSV nuevo; la
+    misma validación numérica se aplica después de leerlo.
+    """
     path = Path(path)
-    if path.parent.name not in CLASS_DIRS or path.is_symlink():
+    if not allow_external and (path.parent.name not in CLASS_DIRS or path.is_symlink()):
         raise ValueError(f"CSV fuera de las seis carpetas autorizadas: {path}")
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
@@ -77,6 +84,10 @@ def validate_spectrum(spectrum):
     if len(x) == 2001 and any(abs(v - (1450 + i * .1)) > 1e-8 for i, v in enumerate(x)):
         issues.append("rejilla_distinta_de_1450_1650_paso_0.1")
     declared = spectrum.metadata.get("Sampling Points", [[""]])[0][0]
-    if declared and float(declared) != len(x):
-        issues.append("metadatos_dimension_inconsistente")
+    if declared:
+        try:
+            if float(declared) != len(x):
+                issues.append("metadatos_dimension_inconsistente")
+        except ValueError:
+            issues.append("metadatos_dimension_invalida")
     return issues

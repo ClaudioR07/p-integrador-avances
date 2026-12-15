@@ -1,28 +1,35 @@
-/CLAUDE.md
+# Entorno
 .venv/
 venv/
 .env
+
+# Datos (no versionar)
+data/raw/*
+data/processed/*
+data/images/*
+data/features/*
+!data/**/.gitkeep
+
+# Artefactos generados
+artifacts/technical/
+artifacts/models/*
+!artifacts/models/P013_20261013-171741/
+artifacts/models/P013_20261013-171741/*
+!artifacts/models/P013_20261013-171741/rf_depthNone.joblib
+artifacts/results/*
+artifacts/figures/*
+!artifacts/**/.gitkeep
+
+# Python
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# IDE
 .idea/
 .vscode/
-/data/
-/artifacts/*
-!/artifacts/results/
-!/artifacts/figures/
-/artifacts/results/*
-/artifacts/figures/*
-!/artifacts/figures/P024_20261013-172940/
-!/artifacts/results/AUX_analizar_sobreajuste_20261013-182354-421351/
-!/artifacts/results/AUX_analizar_sobreajuste_20261013-184847-520536/
-!/artifacts/results/AUX_reportar_comparacion_20261013-185351-958544/
-!/artifacts/results/AUX_verificar_entrega_20261014-124331-522577/
-!/artifacts/results/P013_20261013-171741/
-!/artifacts/results/P014_20261013-171804/
-!/artifacts/results/P018_20261013-172257/
-!/artifacts/results/P019_20261013-172442/
-!/artifacts/results/P020_20261013-172533/
-!/artifacts/results/P022_20261013-172601/
-!/artifacts/results/P024_20261013-172940/
-!/artifacts/results/P025_20261013-173536/
-!/artifacts/results/splits/
+
+# Exportaciones de entrega; su repositorio y ZIP se generan por separado.
+/entregas/

@@ -1,55 +1,75 @@
-# Avances reproducibles: clasificación de espectros de flexión
+# Clasificación de estados de flexión con espectros ópticos
 
-Proyecto Integrador de Reyes Núñez Claudio César con el Dr. Miguel Torres Cisneros.
+Proyecto Integrador de Reyes Núñez Claudio César con el Dr. Miguel Torres Cisneros. Las instrucciones permanentes están en [CLAUDE.md](CLAUDE.md).
 
-## Leer los avances
+## Para revisar los avances
 
-- [Reporte científico, resultados e hiperparámetros](report/avances.md).
-- [Bitácora científica](docs/bitacora.md).
-- [Índice de programas](docs/indice_programas.md).
+- [Primer avance](report/primer_avance.tex) y [segundo avance](report/segundo_avance.tex), con tablas y figuras.
+- [Bitácora científica breve](docs/bitacora.md).
+- [Índice de los tres programas principales](docs/indice_programas.md).
 
-Se comparan SVM y Random Forest sobre 2001 puntos originales y características ResNet-50 congeladas. La semilla es 20261013; las configuraciones y particiones originales están incluidas. La separación es temporal y por grupos inferidos; no prueba independencia entre adquisiciones. El test ya observado se reutiliza solo para reproducir resultados.
+Se compararon señales originales y ResNet-50 congelada con SVM/Random Forest. En la cohorte principal, el SVM directo obtuvo balanced accuracy de 95.83 % en test; RF directo, 93.33 %. La representación ResNet inicial alcanzó 41.67 % y 50.83 %, respectivamente. Los resultados evalúan transferencia temporal provisional; no demuestran mayor sensibilidad física ni generalización a otro montaje.
+
+Se controló la fuga de información mediante grupos, preprocesamiento dentro de cada fold y test reservado. Esto no garantiza ausencia de sobreajuste: ResNet muestra una brecha grande entre entrenamiento y validación/test; los modelos directos requieren comprobar estabilidad en nuevas adquisiciones.
 
 ## Ejecutar y reproducir
 
-Entorno comprobado: Linux, CPU, Python 3.13.5. En Windows se requiere WSL/Linux para esta receta. Desde la raíz de esta entrega, colocar únicamente las seis carpetas originales siguientes en data/raw/IA/:
+### Clasificar un CSV nuevo
 
-```text
-Espectro 0mm/
-Espectro 0.3mm/
-Espectro 0.5mm/
-Espectro 1mm/
-Espectro 1.5mm/
-Espectro 2mm/
+Requisitos: [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.13.5 y el modelo `artifacts/models/P013_20261013-171741/rf_depthNone.joblib`. Si uv no está instalado, usa el instalador oficial:
+
+```sh
+# Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Son 100 CSV por clase, 600 en total. Los CSV se leen sin modificarlos y sus hashes se contrastan con los manifiestos. Comparativas/ queda excluida. Los datos originales no se distribuyen en este repositorio; usar los originales entregados por el asesor.
+```powershell
+# Windows PowerShell
+irm https://astral.sh/uv/install.ps1 | iex
+```
 
-Con Python 3.13 instalado:
+Desde la raíz del proyecto, crea un entorno con Python 3.13.5 e instala las dependencias mínimas de inferencia. NumPy proporciona los arreglos numéricos, joblib carga el modelo serializado y scikit-learn contiene el clasificador. uv instala también las dependencias transitivas requeridas.
+
+Si Python 3.13.5 no está instalado, ejecuta `uv python install 3.13.5` antes de crear el entorno.
+
+El repositorio incluye `examples/espectro_sintetico.csv`, con 2001 pares sobre el eje de 1450 a 1650 nm. Para comprobar la instalación:
 
 ```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock.txt
-export PROJECT_PYTHON="$PWD/.venv/bin/python"
-export OMP_NUM_THREADS=2
-export OPENBLAS_NUM_THREADS=2
-bash scripts/reproducir_avances.sh
+.venv/bin/python predict_csv.py examples/espectro_sintetico.csv
 ```
 
-La entrada descarga pesos oficiales de ResNet-50 si faltan (aproximadamente 103 MB), genera las curvas y características, reentrena ambos métodos en ambas cohortes, selecciona por CV y repite el test conocido. No requiere modelos, imágenes ni embeddings previos.
+En Windows PowerShell:
 
-Al terminar imprime la ubicación del reporte nuevo. Esa carpeta contiene comparison.json, tablas CSV, matrices, replicacion.json y enlaces técnicos a los parámetros efectivos y al diagnóstico de entrenamiento. Se conservan las referencias originales. replicacion.json contrasta 3584 predicciones CV y 960 de test; una diferencia se registra y hace terminar la comparación con error. No debe corregirse ajustando contra test.
+```powershell
+.\.venv\Scripts\python.exe predict_csv.py examples/espectro_sintetico.csv
+```
 
-## Verificar archivos y consultar resultados sin entrenar
+Este archivo es un ejemplo sintético para verificar el funcionamiento técnico. No representa una medición física real y no permite evaluar la precisión del modelo.
+
+**Linux**:
 
 ```bash
-sha256sum --check MANIFEST.sha256
-export PROJECT_PYTHON="$PWD/.venv/bin/python"
-bash scripts/run_registered.sh experiments/reportar_comparacion.py --design artifacts/results/P020_20261013-172533/design.json --test artifacts/results/P022_20261013-172601 --preserve-report
+uv venv --python 3.13.5 .venv
+uv pip install --python .venv/bin/python "numpy==2.5.4" "joblib==1.6.0" "scikit-learn==1.9.1"
+.venv/bin/python predict_csv.py "/ruta/al/archivo.csv"
 ```
 
-El segundo comando regenera tablas y figuras desde métricas guardadas, sin entrenamiento ni inferencia nueva. El reporte científico también enlaza las predicciones de entrenamiento y los hiperparámetros originales ya calculados. Los programas numerados llaman a módulos auxiliares incluidos.
+**Windows PowerShell**:
 
-La entrega contiene código y referencias congeladas, no el entorno, datos, cachés ni el historial completo del proyecto. La versión y hashes están en entrega.json y MANIFEST.sha256. Los resultados no demuestran mayor sensibilidad física del instrumento; las unidades y la estructura de adquisición siguen pendientes.
+```powershell
+uv venv --python 3.13.5 .venv
+uv pip install --python .venv\Scripts\python.exe "numpy==2.5.4" "joblib==1.6.0" "scikit-learn==1.9.1"
+.\.venv\Scripts\python.exe predict_csv.py "C:\ruta\al\archivo.csv"
+```
 
-**Comprobación de esta entrega:** [verificación desde una copia limpia](artifacts/results/AUX_verificar_entrega_20261014-124331-522577/validation.json). Se usó el entorno CPU local y una caché de embeddings inicialmente vacía; no representa otro equipo ni otra adquisición.
+El programa carga el modelo congelado indicado arriba; no entrena ni modifica el modelo. El CSV puede estar fuera de las carpetas originales y de la raíz del proyecto, pero debe conservar el formato del analizador: metadatos opcionales seguidos por 2001 pares numéricos de longitud de onda y señal, desde 1450 hasta 1650 nm, en orden creciente y con paso de 0.1 nm. Si el formato no es compatible, la terminal explica el motivo y no produce una predicción.
+
+Los CSV originales del proyecto no están incluidos en este repositorio. Para clasificar una medición, proporciona un archivo CSV externo compatible con el formato descrito arriba.
+
+La salida muestra la clase predicha y las probabilidades estimadas por Random Forest para las etiquetas `0`, `0.3`, `0.5`, `1`, `1.5` y `2`. Esas probabilidades no están calibradas y las etiquetas conservan unidades físicas pendientes de confirmación. Esta inferencia clasifica un espectro; no demuestra una mejora de sensibilidad física del sensor.
+
+### Alcance de esta entrega
+
+La instalación anterior cubre la inferencia Random Forest. Para reproducir los experimentos completos se requieren además `requirements.lock.txt`, los datos originales autorizados, los pesos oficiales de ResNet-50 y los artefactos de referencia. La suite completa no pasa en el entorno mínimo: `test_autonomous_protocol` necesita un split histórico P003 no incluido y `test_resnet` requiere PyTorch, que no forma parte de las dependencias mínimas.
+
+El repositorio incluye el modelo Random Forest requerido para inferencia y un CSV sintético de demostración. No incluye mediciones originales, otros modelos, pesos de ResNet, cachés ni resultados intermedios. Los reportes contienen las tablas y figuras experimentales presentadas; reproducir los experimentos completos requiere los datos originales y los pesos oficiales de ResNet-50 por separado.

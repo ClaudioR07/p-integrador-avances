@@ -10,4 +10,4 @@ Los programas delegan en los módulos del proyecto. El número identifica el pro
 
 Para entregar una ejecución completa al asesor, [reproducir_avances.sh](../scripts/reproducir_avances.sh) encadena los programas 002 y 003, la congelación, evaluación y generación de tablas. Los auxiliares conservan sus nombres normales. Los hiperparámetros y requisitos están resumidos en [el reporte](../report/avances.md#hiperparámetros-y-reproducción-de-los-resultados).
 
-El historial completo se conserva en el proyecto de trabajo. Esta entrega incluye únicamente código y referencias necesarias para la comparación presentada.
+Los identificadores históricos 001–025 correspondían a ejecuciones y se conservan en el registro técnico y la etiqueta Git local historico-programas-001-025. Esa numeración anterior no se reutiliza como identificador de ejecución.

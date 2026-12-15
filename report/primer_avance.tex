@@ -1,0 +1,156 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{microtype}
+\graphicspath{{../artifacts/figures/P024_20261013-172940/}{artifacts/figures/P024_20261013-172940/}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+
+\begin{document}
+\onecolumn
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+{\Large\textbf{Universidad de Guanajuato}}\\[0.35cm]
+{\large Proyecto Integrador}\\[1.8cm]
+{\large\textbf{Primer reporte de avance}}\\[0.5cm]
+{\LARGE\textbf{Caracterización del conjunto de datos y desarrollo inicial de modelos}}\\[1.2cm]
+{\large Clasificación de estados de flexión de una fibra óptica mediante espectros experimentales}\\[2.0cm]
+\begin{tabular}{>{\bfseries}r l}
+Estudiante: & Reyes Núñez Claudio César \\
+Asesor: & Dr. Miguel Torres Cisneros \\
+Materia: & Proyecto Integrador \\
+Periodo reportado: & Octubre de 2026 \\
+\end{tabular}
+
+\vfill
+\textbf{Revisión y visto bueno del asesor}\\[0.8cm]
+\rule{9cm}{0.4pt}\\
+Dr. Miguel Torres Cisneros\\[0.7cm]
+\textit{Espacio reservado para revisión y comentarios. Este reporte no implica aval previo.}
+\end{center}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{arabic}
+\twocolumn
+\begin{abstract}
+Este reporte documenta la primera etapa del Proyecto Integrador: caracterizar los archivos experimentales de un sensor de flexión basado en fibra óptica y establecer una línea base reproducible para clasificar seis condiciones etiquetadas como 0, 0.3, 0.5, 1, 1.5 y 2. Se describen 600 espectros en formato CSV, el parser de metadatos y puntos numéricos, las anomalías observadas, una separación cronológica y agrupada de 80/20 y dos clasificadores sobre los 2001 valores de cada espectro. En validación cruzada progresiva por grupos, Random Forest alcanzó F1 macro medio de 0.8995 y balanced accuracy de 0.9022; SVM obtuvo 0.8388 y 0.8450, respectivamente. La variación entre folds y las confusiones de las clases 0.3 y 0.5 muestran que estos resultados son iniciales y no confirman aún generalización entre adquisiciones físicas.
+\end{abstract}
+\begin{IEEEkeywords}
+Fibra óptica, espectros, clasificación multiclase, SVM, Random Forest, validación cruzada.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Los sensores de fibra óptica se investigan para medir deformación y flexión mediante cambios en señales ópticas; las estructuras y principios de lectura varían entre diseños \cite{wang2018bending}. En este proyecto se estudia si los espectros medidos por el sistema experimental permiten identificar seis estados de flexión. La tarea actual es de clasificación supervisada: cada archivo se asocia con una etiqueta de condición y el algoritmo aprende una regla que asigna una de las seis clases.
+
+Las carpetas denominan las condiciones en milímetros, aunque una explicación oral previa mencionó centímetros. Por ello, este documento conserva los nombres de clase y no afirma una unidad física confirmada. Tampoco se interpreta la segunda columna como dB o potencia absoluta: la unidad y referencia de la señal requieren confirmación instrumental. La clasificación correcta, por sí sola, no demuestra que la sensibilidad física del sensor haya aumentado.
+
+\section{Conjunto de datos y auditoría}
+\subsection{Contenido y formato}
+El conjunto auditado comprende 600 archivos CSV: seis clases con 100 espectros cada una, en el orden 0, 0.3, 0.5, 1, 1.5 y 2. La carpeta de comparativas fue excluida. Cada CSV contiene primero metadatos del analizador y después 2001 pares numéricos de longitud de onda y respuesta. La rejilla digital cubre aproximadamente 1450--1650 nm con paso de 0.1 nm. Este paso no debe confundirse con la resolución óptica consignada en los metadatos, cercana a 0.471 nm.
+
+El parser distingue filas de metadatos de filas numéricas y conserva información de archivo y adquisición para trazabilidad; los metadatos no se usan como predictores. Las señales se alinean por longitud de onda y se mantienen como vectores numéricos de 2001 puntos. Los originales permanecen sin modificación.
+
+\subsection{Duplicados y dependencia potencial}
+La revisión encontró siete grupos de señales numéricamente idénticas con etiquetas distintas: involucran 16 archivos y 11 pares entre clases. Se preservaron las etiquetas originales, sin reasignación ni eliminación en el análisis principal. Esta contradicción limita el techo de clasificación determinista para ciertos registros y obliga a interpretar los errores por clase con cautela.
+
+También se observó orden temporal y posible dependencia entre archivos cercanos. Para reducir fuga, se mantuvieron juntos los duplicados y los grupos inferidos a partir de índice de adquisición y marca temporal. Se obtuvieron 67 grupos de trabajo. Son agrupaciones inferidas del registro, no evidencia confirmada de sesiones, montajes o ciclos físicos independientes. Por tanto, la evaluación estima transferencia temporal dentro de esta colección, no generalización demostrada entre sesiones experimentales.
+
+\section{Protocolo experimental}
+Se congeló una partición de 480 espectros de entrenamiento y 120 de prueba, manteniendo la proporción 80/20 por clase y respetando grupos y orden cronológico. Este primer reporte presenta únicamente la validación cruzada de la línea base; los resultados del bloque de prueba se reservan para el segundo avance.
+
+Dentro de los 480 registros de entrenamiento se aplicaron cinco folds progresivos por grupos. En cada fold se entrenó con los grupos cronológicamente anteriores y se validó con grupos posteriores. Los tamaños de entrenamiento fueron 252, 300, 348, 408 y 444; las validaciones tuvieron 48, 48, 60, 36 y 36 observaciones, respectivamente. En total, 228 observaciones únicas aportaron predicciones de validación. Los grupos de validación no se separaron entre entrenamiento y validación.
+
+La métrica de selección fue F1 macro: calcula el F1 de cada clase y promedia las seis clases con el mismo peso. Balanced accuracy promedia el recall por clase. Precision mide qué proporción de predicciones de una clase fue correcta; recall mide qué proporción de sus observaciones verdaderas fue recuperada. Estas medidas y la matriz de confusión permiten ver errores que una accuracy global puede ocultar \cite{sokolova2009metrics}.
+
+\section{Algoritmos implementados}
+\subsection{Máquina de vectores de soporte}
+SVM busca una frontera de decisión con margen amplio entre clases. Se utilizó un kernel de base radial para representar fronteras no lineales \cite{cortes1995svm}. Cada fold ajustó un \texttt{StandardScaler} únicamente con su subconjunto de entrenamiento y aplicó esa transformación a validación. Se compararon $C=1$ y $C=10$, con \texttt{gamma=scale}; se eligió $C=10$ por F1 macro medio de CV.
+
+\subsection{Random Forest}
+Random Forest combina árboles de decisión construidos con remuestreo y subconjuntos aleatorios de variables; la votación de los árboles puede reducir la dependencia de un único árbol \cite{breiman2001rf}. Se usaron 200 árboles, criterio Gini, \texttt{max\_features=sqrt}, y profundidades sin límite impuesto o 20. La selección por F1 macro medio conservó la profundidad sin límite. No se aplicó escalado, porque el algoritmo no lo requiere.
+
+Ambos modelos recibieron directamente los 2001 puntos por espectro. Las configuraciones auxiliares y las predicciones por fold se conservaron en los registros experimentales; el índice de programas identifica el ejecutable principal como 002.
+
+\section{Resultados de validación cruzada}
+La Tabla~\ref{tab:cv} presenta la media y desviación estándar de las métricas en los cinco folds. La desviación describe variación entre particiones; no es un intervalo de confianza. Random Forest obtuvo el mejor promedio de esta validación. El SVM tuvo un F1 de 0.5841 en el segundo fold, frente a 0.7584 de Random Forest, señal de que el rendimiento depende del tramo temporal evaluado.
+
+\begin{table*}[t]
+\centering
+\caption{Línea base directa: media $\pm$ desviación estándar por fold de validación.}
+\label{tab:cv}
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & Balanced accuracy & Precision macro & Recall macro & F1 macro \\
+\midrule
+SVM RBF & $0.8450\pm0.1400$ & $0.8599\pm0.1328$ & $0.8450\pm0.1400$ & $0.8388\pm0.1488$ \\
+Random Forest & $0.9022\pm0.0841$ & $0.9149\pm0.0752$ & $0.9022\pm0.0841$ & $0.8995\pm0.0888$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Para estudiar el comportamiento por clase, la Tabla~\ref{tab:classcv} resume las métricas calculadas sobre las 228 predicciones únicas acumuladas de CV. El recall de la clase 0.3 fue 55.3\% con SVM y 71.1\% con Random Forest. Las matrices de confusión de conteos están en la Fig.~\ref{fig:baselinecv}. Las métricas agrupadas por predicción no son idénticas a la media de las métricas de folds, pues los tamaños y distribuciones de errores difieren.
+
+\begin{table*}[t]
+\centering
+\caption{Métricas por clase sobre predicciones agrupadas de CV (38 observaciones por clase).}
+\label{tab:classcv}
+\begin{tabular}{llrrr}
+\toprule
+Modelo & Clase & Precision & Recall & F1 \\
+\midrule
+SVM & 0 & 1.000 & 0.868 & 0.930 \\
+SVM & 0.3 & 0.778 & 0.553 & 0.646 \\
+SVM & 0.5 & 0.673 & 0.921 & 0.778 \\
+SVM & 1 & 0.895 & 0.895 & 0.895 \\
+SVM & 1.5 & 0.861 & 0.816 & 0.838 \\
+SVM & 2 & 0.881 & 0.974 & 0.925 \\
+\midrule
+Random Forest & 0 & 1.000 & 0.895 & 0.944 \\
+Random Forest & 0.3 & 0.844 & 0.711 & 0.771 \\
+Random Forest & 0.5 & 0.766 & 0.947 & 0.847 \\
+Random Forest & 1 & 0.921 & 0.921 & 0.921 \\
+Random Forest & 1.5 & 0.900 & 0.947 & 0.923 \\
+Random Forest & 2 & 1.000 & 0.974 & 0.987 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+En estas predicciones CV, SVM confundió 17 muestras verdaderas 0.3 con 0.5 y una 0.5 con 0.3. Random Forest confundió 11 en la primera dirección y una en la segunda. Esto muestra por qué las dos clases se analizarán en conjunto y por qué el promedio general no basta para valorar el comportamiento del clasificador.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_directo_svm_counts.png}\\[-2pt]
+\small (a) SVM directo
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{cv_principal_directo_rf_counts.png}\\[-2pt]
+\small (b) Random Forest directo
+\end{minipage}
+\caption{Matrices de confusión agrupadas de validación cruzada. Filas: clase verdadera; columnas: clase predicha. Orden de clases: 0, 0.3, 0.5, 1, 1.5 y 2.}
+\label{fig:baselinecv}
+\end{figure*}
+
+\section{Trabajo en proceso}
+En esta primera fase quedaron implementados el parser y la organización de los espectros, la separación agrupada, y SVM y Random Forest sobre los datos originales. La siguiente etapa contempla la metodología de curvas convertidas a imagen y ResNet-50 como extractor congelado, con clasificadores clásicos sobre sus características. También se consideran una CNN 1D directamente sobre los espectros, una búsqueda más amplia de regularización y reducción de dimensionalidad, y un estudio específico de las clases 0.3 y 0.5. Estas metodologías se presentan como trabajo futuro en este reporte, no como resultados de esta etapa.
+
+La prioridad metodológica será medir la estabilidad entre periodos de adquisición y mantener selección de modelos dentro de entrenamiento. Nuevas mediciones con identificación de sesión y ciclo podrían ser necesarias para probar generalización física; su definición deberá coordinarse con la información del experimento.
+
+\section{Conclusiones}
+La auditoría permitió estructurar un conjunto de 600 espectros, definir un parser reproducible y detectar una contradicción importante: señales idénticas aparecen con etiquetas distintas. La línea base directa mostró que los seis estados son parcialmente separables con ambos métodos, y Random Forest logró mejores promedios de F1 macro y balanced accuracy en la CV progresiva disponible. Sin embargo, las desviaciones entre folds y la baja recuperación de 0.3, especialmente con SVM, limitan una conclusión amplia.
+
+Los grupos de adquisición son inferidos a partir de nombres, índices, timestamps y duplicados; su independencia física no ha sido confirmada. Por ello, los resultados de esta etapa deben leerse como evidencia inicial dentro de la colección medida. El segundo avance comparará esta línea base con la representación ResNet y reportará el bloque de prueba ya evaluado.
+
+\bibliographystyle{IEEEtran}
+\IfFileExists{referencias.bib}{\bibliography{referencias}}{\bibliography{report/referencias}}
+\end{document}
